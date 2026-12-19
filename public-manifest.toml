@@ -127,6 +127,21 @@ R4 = "Verifiable right-of-reply fairness"
 "schema/README.md" = "R1"
 "schema/capability.context.jsonld" = "R1"
 "schema/capability.schema.json" = "R1"
+# The shared contract 1.0 (rail, capability and capability-list schemas), copied
+# byte for byte from contract commit 52ef2d46 with its manifest lines and check,
+# and the two validators CI runs over the served capability data. Refresh by a
+# deliberate, recorded copy, never a fetch.
+"contract/README.md" = "R1"
+"contract/MANIFEST.sha256" = "R1"
+"contract/check-manifest.sh" = "R1"
+"contract/1.0/capability-list.schema.json" = "R1"
+"contract/1.0/capability.schema.json" = "R1"
+"contract/1.0/rail.schema.json" = "R1"
+"contract/validate.py" = "R1"
+"contract/validate.mjs" = "R1"
+"contract/validate.sh" = "R1"
+"contract/package.json" = "R0"
+"contract/package-lock.json" = "R0"
 "tests/conftest.py" = "R0"
 "tests/test_adr007_intent_free.py" = "R3"
 "tests/test_adr_index.py" = "R3"
