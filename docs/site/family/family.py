@@ -1,4 +1,4 @@
-# vendored from agentic-paybench/design-system-private@d341d9a (packages/tokens, packages/family, packages/posture) by packages/family/vendor.mjs; do not edit here, re-vendor
+# vendored from agentic-paybench/design-system-private@39d59d6 (packages/tokens, packages/family, packages/posture) by packages/family/vendor.mjs; do not edit here, re-vendor
 """family.py: the shared page renderer of the public page family.
 
 One file, Python 3.11 or later, standard library only. It wraps a content file
@@ -278,8 +278,8 @@ LICENCE_SURFACES = ("index", "oracle")
 def footer_line(surface: str | None = None) -> str:
     e, i, o = SURFACES
     licence = (
-        f' <span class="licence">Measurements and methodology: <a href="{LICENCE_URL}">CC BY 4.0</a>, '
-        f'attribute {ENTITY}.</span>'
+        f' <span class="licence">Measurements, methodology and capability data: <a href="{LICENCE_URL}">CC BY 4.0</a>, attribute '
+        f'{ENTITY}. Words quoted from a rail\'s or an operator\'s own documents remain theirs.</span>'
         if surface in LICENCE_SURFACES else ""
     )
     return (
