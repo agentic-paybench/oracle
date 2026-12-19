@@ -31,13 +31,29 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FACTS = REPO_ROOT / "ingest" / "data" / "rail-facts.json"
 STRUCTURAL = REPO_ROOT / "ingest" / "data" / "rail-tier2-structural.json"
+# The shared contract 1.0's rail key for each rail number; checked against the
+# contract's own table (rail.schema.json, keyMatchesId) by contract/validate.*.
+RAIL_KEYS = REPO_ROOT / "ingest" / "data" / "rail-keys.json"
 BUILD_DIR = REPO_ROOT / "ingest" / "build" / "capabilities"
 DID_DOC = REPO_ROOT / "docs" / "site" / ".well-known" / "did.json"
 
 # Deterministic Day-0 issuance instant (byte-stable outputs; no wall-clock).
 VALID_FROM = "2026-07-17T00:00:00Z"
-CONTEXT_URL = "https://oracle.agentic-paybench.dev/schema/capability.context.jsonld"
+# The versioned context defines railKey; schema/capability.context.jsonld is
+# kept unchanged as the record of the context served before contract 1.0.
+CONTEXT_URL = "https://oracle.agentic-paybench.dev/schema/capability-1.0.context.jsonld"
+# The contract's identifier for this credential's schema (contract commit
+# 52ef2d46), named with the W3C credentials data model 2.0's credentialSchema.
+CREDENTIAL_SCHEMA = {"id": "https://everydayai.link/schema/contract/1.0/capability", "type": "JsonSchema"}
 PLACEHOLDER_ISSUER = "did:jwk:PLACEHOLDER"
+
+
+def _rail_key(rail_id: str) -> str:
+    """The rail's key from the committed table; a rail with no key is not built."""
+    keys = json.loads(RAIL_KEYS.read_text(encoding="utf-8"))["railKeys"]
+    if rail_id not in keys:
+        raise KeyError(f"{rail_id}: no railKey in {RAIL_KEYS.relative_to(REPO_ROOT)}")
+    return keys[rail_id]
 
 
 def _issuer() -> str:
@@ -132,12 +148,13 @@ def _load_structural() -> dict:
 
 def capability_subject(rail: dict, structural: dict | None = None, meta: dict | None = None) -> dict:
     """Map a Tier-2 facts row to the Tier-2 credentialSubject. Unknowns -> "pending"."""
-    subject = _base_subject(rail)
     if not structural:
-        return subject
+        return _base_subject(rail)
     cells = dict(structural.get("cells", {}))
     restitution = cells.pop("restitutionKinds", None)
+    # Refused before anything else is assembled, so a held label stops the build first.
     _refuse_measured(rail["railId"], cells | ({"restitutionKinds": restitution} if restitution else {}))
+    subject = _base_subject(rail)
     subject["displayName"] = structural["displayName"]
     subject["notice"] = notice(meta)
     for name in STRUCTURAL_FIELDS:
@@ -156,7 +173,7 @@ def _base_subject(rail: dict) -> dict:
     return {
         "id": f"urn:agentic-paybench:rail:{rail['railId']}",
         "railId": rail["railId"],
-        "railName": rail["railName"],
+        "railKey": _rail_key(rail["railId"]),
         "settlesIndependently": rail["settlesIndependently"],
         "fees": {"model": "pending", "headlineFee": "pending"},
         "supportedAssets": "pending",
@@ -177,6 +194,7 @@ def unsigned_vc(rail: dict, issuer: str, structural: dict | None = None, meta: d
         "issuer": issuer,
         "validFrom": VALID_FROM,
         "credentialSubject": capability_subject(rail, structural, meta),
+        "credentialSchema": dict(CREDENTIAL_SCHEMA),
     }
 
 

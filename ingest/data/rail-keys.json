@@ -1,0 +1,10 @@
+{
+  "railKeys": {
+    "R1": "x402-base",
+    "R2": "x402-stellar",
+    "R6": "ap2-mandate",
+    "R9": "x402-solana",
+    "R10": "machine-payments-protocol-tempo",
+    "R11": "machine-payments-protocol-lightning"
+  }
+}

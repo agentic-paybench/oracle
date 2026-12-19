@@ -330,8 +330,8 @@ def machine_for_capabilities(index: dict, subjects: list[dict], prefix: str) -> 
         paths.append({"href": f"{prefix}{s['_vc']}", "path": s["_vc"], "note": f"{s.get('displayName', '')}: the signed credential (ES256 over P-256)"})
     paths += [
         {"href": f"{prefix}tier2/statements.md", "path": "tier2/statements.md", "note": "the statements every served cell carries"},
-        {"href": f"{prefix}schema/capability.schema.json", "path": "schema/capability.schema.json", "note": "the JSON Schema every record conforms to"},
-        {"href": f"{prefix}schema/capability.context.jsonld", "path": "schema/capability.context.jsonld", "note": "the vocabulary, a JSON-LD context"},
+        {"href": "https://everydayai.link/schema/contract/1.0/capability", "path": "https://everydayai.link/schema/contract/1.0/capability", "note": "the JSON Schema every record conforms to"},
+        {"href": f"{prefix}schema/capability-1.0.context.jsonld", "path": "schema/capability-1.0.context.jsonld", "note": "the vocabulary, a JSON-LD context"},
         {"href": f"{prefix}.well-known/did.json", "path": ".well-known/did.json", "note": "the signing key as a DID document"},
     ]
     return paths
@@ -689,8 +689,8 @@ def build(site: Path, labels_path: Path | None, check: bool, assembled: bool = T
     root_machine = [
         {"href": "index.json", "path": "index.json", "note": "the machine index of every served surface"},
         {"href": "capabilities/index.json", "path": "capabilities/index.json", "note": "the six signed capability credentials, one per rail"},
-        {"href": "schema/capability.schema.json", "path": "schema/capability.schema.json", "note": "the JSON Schema every record conforms to"},
-        {"href": "schema/capability.context.jsonld", "path": "schema/capability.context.jsonld", "note": "the vocabulary, a JSON-LD context"},
+        {"href": "https://everydayai.link/schema/contract/1.0/capability", "path": "https://everydayai.link/schema/contract/1.0/capability", "note": "the JSON Schema every record conforms to"},
+        {"href": "schema/capability-1.0.context.jsonld", "path": "schema/capability-1.0.context.jsonld", "note": "the vocabulary, a JSON-LD context"},
         {"href": ".well-known/did.json", "path": ".well-known/did.json", "note": "the signing key as a DID document"},
         {"href": "posture.json", "path": "posture.json", "note": "which surfaces are live and which are switched off"},
         {"href": "tier2/statements.md", "path": "tier2/statements.md", "note": "the statements every served cell carries"},

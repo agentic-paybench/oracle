@@ -16,9 +16,13 @@ import pytest
 jsonschema = pytest.importorskip("jsonschema")
 
 from ingest import build_capabilities as bc  # noqa: E402
+from contract.validate import validator as contract_validator  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
-SCHEMA = json.loads((REPO / "schema" / "capability.schema.json").read_text(encoding="utf-8"))
+# The shared contract 1.0's capability schema, vendored (contract commit 52ef2d46);
+# schema/capability.schema.json is kept as the record of the schema served before it.
+CONTRACT_SCHEMA = REPO / "contract" / "1.0" / "capability.schema.json"
+SCHEMA = json.loads(CONTRACT_SCHEMA.read_text(encoding="utf-8"))
 
 _FORBIDDEN_KEYS = {"score", "rank", "recommendation"}
 # Our own words only (statements and values). Quoted source text lives in the
@@ -68,12 +72,12 @@ def _own_text(subject):
 
 def test_every_built_subject_validates():
     subjects, _ = _subjects()
+    validator = contract_validator("capability")
     for s in subjects:
-        vc = bc.unsigned_vc({"railId": s["railId"], "railName": s["railName"],
-                             "settlesIndependently": s["settlesIndependently"]},
+        vc = bc.unsigned_vc({"railId": s["railId"], "settlesIndependently": s["settlesIndependently"]},
                             "did:example:test")
         vc["credentialSubject"] = s
-        jsonschema.validate(instance=vc, schema=SCHEMA)
+        validator.validate(vc)
 
 
 def test_no_cell_is_labelled_measured():
@@ -136,7 +140,7 @@ FEE_BEARER_VARIANT = (
 def test_fee_bearer_variant_is_pinned():
     """The builder constant and the schema const carry the ruled variant byte for byte."""
     assert bc.FEE_QUOTATION_STATEMENT == FEE_BEARER_VARIANT
-    schema = json.loads((REPO / "schema" / "capability.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads(CONTRACT_SCHEMA.read_text(encoding="utf-8"))
     assert FEE_BEARER_VARIANT in json.dumps(schema)
     assert "These figures are a quotation of a published fee schedule" not in json.dumps(schema)
 
@@ -155,7 +159,7 @@ def test_fee_companion_statements_describe_facts_not_figures():
     """The two companion statements describe fee facts and fee documentation, not figures and a schedule,
     because the fee-adjacent cells carry neither; the retrieval-date and same-procedure phrases are kept."""
     assert bc.FEE_EVEN_HANDED_STATEMENT == FEE_EVEN_HANDED_COMPANION
-    schema = json.dumps(json.loads((REPO / "schema" / "capability.schema.json").read_text(encoding="utf-8")))
+    schema = json.dumps(json.loads(CONTRACT_SCHEMA.read_text(encoding="utf-8")))
     assert FEE_EVEN_HANDED_COMPANION in schema
     data = json.loads((REPO / "ingest" / "data" / "rail-tier2-structural.json").read_text(encoding="utf-8"))
     assert data["meta"]["feeSourceStatement"] == FEE_SOURCE_COMPANION
