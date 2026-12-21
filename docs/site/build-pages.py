@@ -248,10 +248,6 @@ def render_record(question_id: str, name: str, cell, question: str = "", reader_
     return f'<section class="record" id="{rid}"><h3>{esc(name)}</h3>{value}{extras_html}{tags_html}{statement}{details}</section>'
 
 
-QUESTION_SET_SENTENCE = ("The same thirteen questions were put to all six rails, in the same fixed order, against each rail's "
-                         "own primary documentation, between the dates of 2026-10-09 and 2026-10-10.")
-
-
 # The table's hidden caption for screen readers (founder, 2026-11-11).
 CAP_TABLE_CAPTION = "The thirteen questions across the six rails; each value links to that rail's record"
 
@@ -265,11 +261,16 @@ def capabilities_body(index: dict, subjects: list[dict], leads: dict | None = No
     leads = leads or {}
     short = short or {}
     notice = index.get("notice", {})
+    # The question-set sentence is the documentation profile's own, from the served notice, so the page
+    # and the statements page carry one source (2026-12-19); every credential carries the same sentence.
+    question_set = notice["evenHandedStatement"]
+    if any(s.get("notice", {}).get("evenHandedStatement") != question_set for s in subjects):
+        raise ValueError("a credential's evenHandedStatement differs from the list notice's")
     names = [str(s.get("displayName", s.get("railName", ""))) for s in subjects]
     parts = [
         '<h1 id="capability-records">Capability records: documented facts per rail</h1>',
         "<p>Thirteen documented structural facts for each of six payment rails, read from each rail's own primary documentation and served as signed credentials. This page renders them for readers: a table of the thirteen questions across the six rails, and under each question one record per rail, rails in alphabetical order, each headed by the table's wording, with the full documented entry beneath it where it says more, and its sources folded; the signed records themselves are <a href=\"#machine-h\">listed at the end for software</a>.</p>",
-        f'<p id="question-set">{esc(QUESTION_SET_SENTENCE)}</p>',
+        f'<p id="question-set">{esc(question_set)}</p>',
     ]
     # The table.
     order = short.get("rails", names)

@@ -151,7 +151,7 @@ FEE_EVEN_HANDED_COMPANION = (
 )
 FEE_SOURCE_COMPANION = (
     "Each fee fact is quoted from the rail's own published fee documentation at the "
-    "source URL given beside it, retrieved on 2026-10-09."
+    "source URL given beside it, retrieved on 2026-12-20."
 )
 
 
