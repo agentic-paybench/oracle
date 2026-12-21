@@ -252,6 +252,25 @@ def render_record(question_id: str, name: str, cell, question: str = "", reader_
 CAP_TABLE_CAPTION = "The thirteen questions across the six rails; each value links to that rail's record"
 
 
+def statements_small_type(body: str) -> str:
+    """The statements page's disclosure (2026-12-21): its paragraph and list in the family's small type role, through
+    the family's existing `meta` class, no new CSS. They are the last paragraph and the one list of the section
+    "Which documents count, and how they were read"; anything else refuses the build."""
+    head = '<h2 id="' + family.slug("Which documents count, and how they were read") + '">'
+    assert body.count(head) == 1, "statements page: the disclosure section heading is missing"
+    start = body.index(head)
+    end = body.find("<h2", start + len(head))
+    section = body[start:end if end >= 0 else len(body)]
+    assert section.count("<ul>") == 1, "statements page: the disclosure section must hold exactly one list"
+    para_end = section.index("<ul>")
+    para_start = section.rindex("<p>", 0, para_end)
+    assert section[para_start:para_end].startswith("<p>On 2026-12-20 and 2026-12-21 the pages at solana.com"), \
+        "statements page: the list must follow the disclosure paragraph"
+    section = section[:para_start] + '<p class="meta">' + section[para_start + 3:]
+    section = section.replace("<ul>", '<ul class="meta">', 1)
+    return body[:start] + section + (body[end:] if end >= 0 else "")
+
+
 def capabilities_body(index: dict, subjects: list[dict], leads: dict | None = None, short: dict | None = None) -> str:
     """Content brief section E (2026-10-18): the lead, the question-set sentence,
     ONE table (thirteen questions by six rails, short values linking to the full
@@ -672,6 +691,8 @@ def build(site: Path, labels_path: Path | None, check: bool, assembled: bool = T
         src = site / rel
         if src.exists():
             marker, body, title = family.md_to_html(src.read_text(encoding="utf-8"))
+            if rel == "tier2/statements.md":
+                body = statements_small_type(body)
             body += "\n" + family.PLACEHOLDER_MACHINE
             depth = rel.count("/")
             machine = [{"href": src.name, "path": rel, "note": "this page as the served Markdown artefact"},
