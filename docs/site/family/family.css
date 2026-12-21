@@ -1,4 +1,4 @@
-/* vendored from agentic-paybench/design-system-private@39d59d6 (packages/tokens, packages/family, packages/posture) by packages/family/vendor.mjs; do not edit here, re-vendor */
+/* vendored from agentic-paybench/design-system-private@92cac50 (packages/tokens, packages/family, packages/posture) by packages/family/vendor.mjs; do not edit here, re-vendor */
 /* family.css: the shared layout of the public page family (everydayai.link,
    agentic-paybench.dev, oracle.agentic-paybench.dev). Direction A, "Ledger",
    picked by the founder on 2026-10-16, with the machine section as the
@@ -148,6 +148,8 @@ td a { overflow-wrap: anywhere; }
 /* A path breaks after a slash or at its own hyphens, never between two
    characters of a name (R10 must never read as R1). */
 .machine .paths a { overflow-wrap: break-word; }
+/* Keeps a long address in running text from widening a phone-width page; changes nothing at desktop width. */
+main p, main li { overflow-wrap: break-word; }
 td ul, td ol { padding-left: var(--space-4); margin: 0; }
 
 /* --- the posture block: the ruled sentences, from the shared snippet --- */
