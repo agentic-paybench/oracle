@@ -30,7 +30,7 @@ This section is on this page only; no credential's notice carries it.
 
 A cell counts the protocol's own documents, the network's own documents, and the documentation of the facilitator the rail list names for that rail; where the rail list names no facilitator, no facilitator's documentation is counted.
 
-On 2026-12-20 and 2026-12-21 the pages at solana.com refused automated reads (HTTP 429, too many requests), so the six cited pages, cited eight times in the rows listed below, were read from the published source files the pages are built from, at the repository commit given for each; each keeps its cited page address and the date it was read.
+On 2026-12-20 and 2026-12-21 the pages at solana.com refused automated reads (HTTP 429, too many requests), so the five cited pages, cited seven times in the rows listed below, were read from the published source files the pages are built from, at the repository commit given for each; each keeps its cited page address and the date it was read.
 
 - x402 on Solana, Who pays the network fee, read 2026-12-20: <https://solana.com/docs/core/fees/fee-structure.md> read from <https://raw.githubusercontent.com/solana-foundation/solana-com/248ae2165b1c3999f962915fa162bee1627abcc5/apps/docs/content/docs/en/core/fees/fee-structure.mdx>
 - x402 on Solana, Who pays the network fee, read 2026-12-20: <https://solana.com/docs/payments/agentic-payments/x402.md> read from <https://raw.githubusercontent.com/solana-foundation/solana-com/248ae2165b1c3999f962915fa162bee1627abcc5/apps/docs/content/docs/en/payments/agentic-payments/x402/index.mdx>
@@ -39,7 +39,6 @@ On 2026-12-20 and 2026-12-21 the pages at solana.com refused automated reads (HT
 - x402 on Solana, Restitution kinds (refund support), read 2026-12-20: <https://solana.com/docs/payments/agentic-payments/x402.md> read from <https://raw.githubusercontent.com/solana-foundation/solana-com/248ae2165b1c3999f962915fa162bee1627abcc5/apps/docs/content/docs/en/payments/agentic-payments/x402/index.mdx>
 - x402 on Solana, Restitution kinds (refund support), read 2026-12-20: <https://solana.com/docs/tools/x402-facilitator.md> read from <https://raw.githubusercontent.com/solana-foundation/solana-com/248ae2165b1c3999f962915fa162bee1627abcc5/apps/docs/content/docs/en/tools/x402-facilitator.mdx>
 - x402 on Solana, Restitution kinds (refund support), read 2026-12-21: <https://solana.com/developers/docs/payments/paywall-api> read from <https://raw.githubusercontent.com/solana-foundation/solana-com/248ae2165b1c3999f962915fa162bee1627abcc5/apps/docs/content/docs/en/payments/paywall-api.mdx>
-- x402 on Solana, Restitution kinds (refund support), read 2026-12-21: <https://solana.com/llms-full.txt> read from <https://raw.githubusercontent.com/solana-foundation/solana-com/248ae2165b1c3999f962915fa162bee1627abcc5/apps/docs/src/app/llms-full.txt/route.ts> (the route above, the page renderer <https://raw.githubusercontent.com/solana-foundation/solana-com/248ae2165b1c3999f962915fa162bee1627abcc5/apps/docs/src/lib/docs/llms.ts>, the 549 English documentation and learn pages it includes and the 224 snippet files those pages inline, each read as a raw file at the same commit; the Request for Startups briefs the route places before the documentation were not read)
 
 ## How to read a cell
 
