@@ -2,7 +2,8 @@ name: ci
 
 # Gate: pytest (ADR-007 intent-free property test, ADR-009 PDP + mutation
 # drill, public-manifest default-deny check, the reader-page render tests)
-# + frozen-methodology byte check + VC-JOSE signature verify + the
+# + frozen-methodology byte check + the shared contract 1.0 check of the
+# served capability data + VC-JOSE signature verify + the
 # right-of-reply Worker suite + the family page gates (DES-100: the
 # network-log, layout and axe-core checks and Lighthouse CI with budgets on
 # the assembled site). The deploy-pages workflow runs only if this is green.
@@ -20,7 +21,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install test deps
-        run: python -m pip install pytest 'jsonschema>=4'
+        # jsonschema and referencing pinned to the versions the shared contract tests with.
+        run: python -m pip install pytest 'jsonschema==4.26.0' 'referencing==0.37.0'
       - name: Pytest
         run: python -m pytest tests -q
       - name: Verify vendored frozen methodology (byte -> manifest -> anchor)
@@ -28,6 +30,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Contract 1.0 (the served capability data against the vendored contract, jsonschema and Ajv)
+        # The vendored schemas against the contract's manifest lines (contract
+        # commit 52ef2d46); the served order's rule and its refusals; the served
+        # list in that order; then both validators over the list and the six
+        # credential payloads, failing if either refuses or if they disagree.
+        # Runs before the build (the pages job needs this job) and so before
+        # the deploy (deploy-pages runs only when ci is green).
+        run: |
+          bash contract/check-manifest.sh
+          (cd contract && npm ci --no-audit --no-fund)
+          node --test ingest/signer/order.test.mjs
+          node ingest/signer/order.mjs docs/site/capabilities/index.json
+          bash contract/validate.sh docs/site/capabilities
       - name: Verify signed capability VCs (VC-JOSE ES256 / P-256)
         run: |
           cd ingest/signer && npm ci

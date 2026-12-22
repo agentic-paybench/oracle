@@ -248,12 +248,27 @@ def render_record(question_id: str, name: str, cell, question: str = "", reader_
     return f'<section class="record" id="{rid}"><h3>{esc(name)}</h3>{value}{extras_html}{tags_html}{statement}{details}</section>'
 
 
-QUESTION_SET_SENTENCE = ("The same thirteen questions were put to all six rails, in the same fixed order, against each rail's "
-                         "own primary documentation, between the dates of 2026-10-09 and 2026-10-10.")
-
-
 # The table's hidden caption for screen readers (founder, 2026-11-11).
 CAP_TABLE_CAPTION = "The thirteen questions across the six rails; each value links to that rail's record"
+
+
+def statements_small_type(body: str) -> str:
+    """The statements page's disclosure (2026-12-21): its paragraph and list in the family's small type role, through
+    the family's existing `meta` class, no new CSS. They are the last paragraph and the one list of the section
+    "Which documents count, and how they were read"; anything else refuses the build."""
+    head = '<h2 id="' + family.slug("Which documents count, and how they were read") + '">'
+    assert body.count(head) == 1, "statements page: the disclosure section heading is missing"
+    start = body.index(head)
+    end = body.find("<h2", start + len(head))
+    section = body[start:end if end >= 0 else len(body)]
+    assert section.count("<ul>") == 1, "statements page: the disclosure section must hold exactly one list"
+    para_end = section.index("<ul>")
+    para_start = section.rindex("<p>", 0, para_end)
+    assert section[para_start:para_end].startswith("<p>On 2026-12-20 and 2026-12-21 the pages at solana.com"), \
+        "statements page: the list must follow the disclosure paragraph"
+    section = section[:para_start] + '<p class="meta">' + section[para_start + 3:]
+    section = section.replace("<ul>", '<ul class="meta">', 1)
+    return body[:start] + section + (body[end:] if end >= 0 else "")
 
 
 def capabilities_body(index: dict, subjects: list[dict], leads: dict | None = None, short: dict | None = None) -> str:
@@ -265,11 +280,16 @@ def capabilities_body(index: dict, subjects: list[dict], leads: dict | None = No
     leads = leads or {}
     short = short or {}
     notice = index.get("notice", {})
+    # The question-set sentence is the documentation profile's own, from the served notice, so the page
+    # and the statements page carry one source (2026-12-19); every credential carries the same sentence.
+    question_set = notice["evenHandedStatement"]
+    if any(s.get("notice", {}).get("evenHandedStatement") != question_set for s in subjects):
+        raise ValueError("a credential's evenHandedStatement differs from the list notice's")
     names = [str(s.get("displayName", s.get("railName", ""))) for s in subjects]
     parts = [
         '<h1 id="capability-records">Capability records: documented facts per rail</h1>',
         "<p>Thirteen documented structural facts for each of six payment rails, read from each rail's own primary documentation and served as signed credentials. This page renders them for readers: a table of the thirteen questions across the six rails, and under each question one record per rail, rails in alphabetical order, each headed by the table's wording, with the full documented entry beneath it where it says more, and its sources folded; the signed records themselves are <a href=\"#machine-h\">listed at the end for software</a>.</p>",
-        f'<p id="question-set">{esc(QUESTION_SET_SENTENCE)}</p>',
+        f'<p id="question-set">{esc(question_set)}</p>',
     ]
     # The table.
     order = short.get("rails", names)
@@ -330,8 +350,8 @@ def machine_for_capabilities(index: dict, subjects: list[dict], prefix: str) -> 
         paths.append({"href": f"{prefix}{s['_vc']}", "path": s["_vc"], "note": f"{s.get('displayName', '')}: the signed credential (ES256 over P-256)"})
     paths += [
         {"href": f"{prefix}tier2/statements.md", "path": "tier2/statements.md", "note": "the statements every served cell carries"},
-        {"href": f"{prefix}schema/capability.schema.json", "path": "schema/capability.schema.json", "note": "the JSON Schema every record conforms to"},
-        {"href": f"{prefix}schema/capability.context.jsonld", "path": "schema/capability.context.jsonld", "note": "the vocabulary, a JSON-LD context"},
+        {"href": "https://everydayai.link/schema/contract/1.0/capability", "path": "https://everydayai.link/schema/contract/1.0/capability", "note": "the JSON Schema every record conforms to"},
+        {"href": f"{prefix}schema/capability-1.0.context.jsonld", "path": "schema/capability-1.0.context.jsonld", "note": "the vocabulary, a JSON-LD context"},
         {"href": f"{prefix}.well-known/did.json", "path": ".well-known/did.json", "note": "the signing key as a DID document"},
     ]
     return paths
@@ -644,11 +664,11 @@ def build(site: Path, labels_path: Path | None, check: bool, assembled: bool = T
                 '<p>Each measurement is a dated, frozen artefact: a correction or a re-measurement is published as a new dated version and the earlier one is kept, as Markdown, below. Pages are rendered for readers; every Markdown record is listed for software.</p>\n'
                 # The licence statement (founder ruling SiteLicence A, 2026-10-30), verbatim; the
                 # licence URL and LICENSE are links, the text is unchanged.
-                '<p id="licence">Text and figures of the published measurements and the served methodology are licensed under the '
+                '<p id="licence">Text and figures of the published measurements, the served methodology and the capability data are licensed under the '
                 'Creative Commons Attribution 4.0 International licence (CC BY 4.0, '
                 '<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>), '
                 'the licence the pre-registrations carry on the Open Science Framework. Attribute Everyday AI Ltd and link the page '
-                'you cite. Code in this repository is licensed separately under Apache-2.0 (see '
+                'you cite. Words quoted from a rail\'s or an operator\'s own documents remain theirs. Code in this repository is licensed separately under Apache-2.0 (see '
                 '<a href="https://github.com/agentic-paybench/oracle/blob/main/LICENSE">LICENSE</a>).</p>\n'
                 f'<ul class="dir">{"".join(lis)}</ul>\n' + family.PLACEHOLDER_MACHINE)
         machine = [{"href": md.name, "path": f"results/{md.name}", "note": labels.get(md.name, "")} for md in results_md]
@@ -671,6 +691,8 @@ def build(site: Path, labels_path: Path | None, check: bool, assembled: bool = T
         src = site / rel
         if src.exists():
             marker, body, title = family.md_to_html(src.read_text(encoding="utf-8"))
+            if rel == "tier2/statements.md":
+                body = statements_small_type(body)
             body += "\n" + family.PLACEHOLDER_MACHINE
             depth = rel.count("/")
             machine = [{"href": src.name, "path": rel, "note": "this page as the served Markdown artefact"},
@@ -689,8 +711,8 @@ def build(site: Path, labels_path: Path | None, check: bool, assembled: bool = T
     root_machine = [
         {"href": "index.json", "path": "index.json", "note": "the machine index of every served surface"},
         {"href": "capabilities/index.json", "path": "capabilities/index.json", "note": "the six signed capability credentials, one per rail"},
-        {"href": "schema/capability.schema.json", "path": "schema/capability.schema.json", "note": "the JSON Schema every record conforms to"},
-        {"href": "schema/capability.context.jsonld", "path": "schema/capability.context.jsonld", "note": "the vocabulary, a JSON-LD context"},
+        {"href": "https://everydayai.link/schema/contract/1.0/capability", "path": "https://everydayai.link/schema/contract/1.0/capability", "note": "the JSON Schema every record conforms to"},
+        {"href": "schema/capability-1.0.context.jsonld", "path": "schema/capability-1.0.context.jsonld", "note": "the vocabulary, a JSON-LD context"},
         {"href": ".well-known/did.json", "path": ".well-known/did.json", "note": "the signing key as a DID document"},
         {"href": "posture.json", "path": "posture.json", "note": "which surfaces are live and which are switched off"},
         {"href": "tier2/statements.md", "path": "tier2/statements.md", "note": "the statements every served cell carries"},

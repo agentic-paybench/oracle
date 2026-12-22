@@ -9,9 +9,13 @@ import pytest
 
 jsonschema = pytest.importorskip("jsonschema")
 
+from contract.validate import validator as contract_validator  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 CAP_DIR = REPO / "docs" / "site" / "capabilities"
-SCHEMA = REPO / "schema" / "capability.schema.json"
+# The shared contract 1.0's capability schema, vendored (contract commit 52ef2d46);
+# schema/capability.schema.json is kept as the record of the schema served before it.
+SCHEMA = REPO / "contract" / "1.0" / "capability.schema.json"
 DID_DOC = REPO / "docs" / "site" / ".well-known" / "did.json"
 
 _FORBIDDEN = {"score", "rank", "recommendation"}
@@ -51,10 +55,13 @@ def test_capabilities_exist():
 
 
 def test_capability_vc_validates_against_schema():
-    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    # The contract's capability schema refers to its rail schema, so the
+    # validator carries the vendored set (contract/validate.py registry).
+    assert json.loads(SCHEMA.read_text(encoding="utf-8"))["$id"] == "https://everydayai.link/schema/contract/1.0/capability"
+    validator = contract_validator("capability")
     for f in _enveloped_files():
         _header, vc = _jwt_parts(f)
-        jsonschema.validate(instance=vc, schema=schema)
+        validator.validate(vc)
 
 
 def test_capability_vc_has_no_ranking_keys():

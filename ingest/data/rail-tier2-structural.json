@@ -1,8 +1,8 @@
 {
   "meta": {
     "retrievedAt": "2026-10-09",
-    "evenHandedStatement": "The same thirteen questions were put to all six rails, in the same fixed order, against each rail's own primary documentation: twelve on a single date (2026-10-09) and the thirteenth, offline verifiability, on a single later date (2026-10-10).",
-    "feeSourceStatement": "Each fee fact is quoted from the rail's own published fee documentation at the source URL given beside it, retrieved on 2026-10-09.",
+    "evenHandedStatement": "The same thirteen questions were put to all six rails, in the same fixed order, against each rail's own primary documentation: \"Who pays the network fee\" on 2026-12-20, \"Restitution kinds (refund support)\" between 2026-12-19 and 2026-12-21, \"Offline verifiability\" on 2026-10-10, and the other ten on 2026-10-09; each source's own retrieval date is given beside it.",
+    "feeSourceStatement": "Each fee fact is quoted from the rail's own published fee documentation at the source URL given beside it, retrieved on 2026-12-20.",
     "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md",
     "dispositionToLabel": "positive, confirmed-absence and partial-absence are labelled documentation-derived; void is labelled void."
   },
@@ -20,54 +20,54 @@
             "sources": [
               {
                 "url": "https://ap2-protocol.org/ap2/specification/",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://ap2-protocol.org/",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/specification.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/checkout_mandate.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/agent_authorization.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/flows.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/security_and_privacy_considerations.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/glossary.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/overview.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "protocol",
             "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)"
           }
@@ -284,34 +284,34 @@
             "sources": [
               {
                 "url": "https://ap2-protocol.org/ap2/specification/",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/checkout_mandate.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/agent_authorization.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/glossary.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "protocol",
             "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)"
           }
@@ -613,30 +613,30 @@
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/lightning/bolts/master/07-routing-gossip.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/lightning/bolts/master/04-onion-routing.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.spark.money/api-reference/wallet/pay-lightning-invoice.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.spark.money/wallets/estimate-fees.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://mpp.dev/payment-methods/lightning/charge.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "both",
             "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)"
           }
@@ -806,34 +806,34 @@
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/lightning/bolts/master/00-introduction.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/lightning/bolts/master/02-peer-protocol.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.spark.money/learn/lightning.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.spark.money/wallets/withdraw-to-lightning.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
-                "url": "https://mpp.dev/advanced/refunds.md",
-                "retrievedAt": "2026-10-09"
+                "url": "https://mpp.dev/extensions/refunds.md",
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/lightning/bolts/master/11-payment-encoding.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "both",
             "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)"
           }
@@ -1180,18 +1180,18 @@
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://tempo.xyz/developers/docs/protocol/fees/spec-fee.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://tempo.xyz/developers/docs/protocol/fees.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "both",
             "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)"
           }
@@ -1319,7 +1319,7 @@
               "kind": "refund",
               "initiatedBy": "resource server (payee), at its discretion",
               "feeBorneBy": "not stated",
-              "conditions": "Out-of-protocol: the Machine Payments Protocol defines no refund protocol; for the charge flow the server may send funds back to the address in the credential source field by an ordinary on-chain transfer."
+              "conditions": "Out-of-protocol: the Machine Payments Protocol defines no refund protocol; for the charge flow the server may send funds back by an ordinary on-chain transfer to the payer address recorded during payment verification; the operator states that the optional credential source field does not authenticate an address."
             },
             {
               "kind": "cancellation of an unsettled authorization",
@@ -1335,30 +1335,30 @@
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/intents/draft-payment-intent-charge-00.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
-                "url": "https://mpp.dev/advanced/refunds.md",
-                "retrievedAt": "2026-10-09"
+                "url": "https://mpp.dev/extensions/refunds.md",
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://tempo.xyz/developers/docs/protocol/blockspace/consensus.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://tempo.xyz/developers/docs/protocol/tips/tip-1009.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-19",
             "layer": "both",
             "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)"
           }
@@ -1698,34 +1698,38 @@
       "displayName": "x402 on Base",
       "cells": {
         "feeBearer": {
-          "value": "facilitator, for the resource server, on the EIP-3009 path; payer, once, for a Permit2 approval where no gas extension applies; recovery: stated by the operator",
+          "value": "facilitator, for the resource server, on the facilitator-submitted methods (EIP-3009, Permit2, ERC-7710); payer, once, for a Permit2 approval where no gas extension applies; payer, on the client-submitted transaction-proof method (upfront payment flow only); recovery: stated by the operator",
           "disposition": "positive",
-          "statement": "The exact-on-EVM scheme states that the facilitator pays the gas and the client signs. The scheme-level text says a facilitator may pay the fee or relay a payer-funded payment. The CDP FAQ states the facilitator pays gas and that the per-transaction price covers it; the CDP pricing text places that price on the seller.",
+          "statement": "The exact-on-EVM scheme states that under the facilitator-submitted methods the facilitator broadcasts the transfer and pays the gas, and that under the client-submitted transaction-proof method, which must use the upfront payment flow, the client broadcasts the transfer and pays the gas itself. The scheme-level text says a facilitator may pay the fee or relay a payer-funded payment. The CDP FAQ states the facilitator pays gas and that the per-transaction price covers it; the CDP pricing text places that price on the seller.",
           "provenance": {
             "label": "documentation-derived",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_evm.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.cdp.coinbase.com/x402/support/faq.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.cdp.coinbase.com/x402/seller/facilitator.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
+              },
+              {
+                "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_transaction_proof.md",
+                "retrievedAt": "2026-12-20"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "both",
             "operator": "x402 Foundation (specification); Coinbase Developer Platform (facilitator); Base (chain documentation)"
           }
@@ -1859,36 +1863,36 @@
               "kind": "refund",
               "initiatedBy": "seller (payee), by sending a new transfer to the payer address",
               "feeBorneBy": "not stated",
-              "conditions": "operator documentation (CDP); settled exact and upto payments are described as irreversible, with no chargebacks"
+              "conditions": "operator documentation (Coinbase Developer Platform, the facilitator named for this rail); settled exact and upto payments are described as irreversible, with no chargebacks; the scheme defines no refund"
             }
           ],
           "disposition": "positive",
-          "statement": "The x402 exact scheme defines no refund and leaves any remedy to the resource server. EIP-3009 defines an optional cancellation of an unused authorization. CDP describes settled payments as irreversible and a refund as a new transfer back to the payer.",
+          "statement": "The x402 exact scheme defines no refund and leaves any remedy to the resource server. EIP-3009 defines an optional cancellation of an unused authorization. CDP describes settled payments as irreversible and a refund as a new transfer back to the payer. The refund entry is the practice of the facilitator named for this rail, not the scheme's.",
           "provenance": {
             "label": "documentation-derived",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://eips.ethereum.org/EIPS/eip-3009",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.cdp.coinbase.com/x402/support/faq.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_evm.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "both",
             "operator": "x402 Foundation (specification); Coinbase Developer Platform (facilitator); Base (chain documentation)"
           }
@@ -2183,26 +2187,26 @@
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://solana.com/docs/core/fees/fee-structure.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://solana.com/docs/tools/kora/guides/x402.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://solana.com/docs/tools/x402-facilitator.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://solana.com/docs/payments/agentic-payments/x402.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "both",
             "operator": "x402 Foundation (specification); Solana Foundation (documentation)"
           }
@@ -2321,38 +2325,49 @@
           }
         },
         "restitutionKinds": {
-          "value": [],
-          "disposition": "confirmed-absence",
-          "statement": "The x402 exact scheme states that it defines no refund and leaves any remedy to the resource server. The SVM scheme, the core specification and the Solana x402 and facilitator pages define no refund, reversal, chargeback, dispute or cancellation path for an exact payment.",
+          "value": [
+            {
+              "kind": "refund",
+              "initiatedBy": "seller (payee); how the refund is made is not stated",
+              "feeBorneBy": "not stated",
+              "conditions": "network documentation (Solana's guide to charging per API call with x402) lists refunds among the billing code the seller maintains; the scheme defines no refund"
+            }
+          ],
+          "disposition": "positive",
+          "statement": "The x402 exact scheme states that it defines no refund and leaves any remedy to the resource server. The SVM scheme, the core specification and the Solana x402 and facilitator pages define no refund, reversal, chargeback, dispute or cancellation path for an exact payment. Solana's own guide to charging per API call with x402 lists refunds among the billing code the seller maintains, without saying how a refund is made. The rail list names no facilitator for this rail, so no facilitator's documentation is counted. At least one facilitator that lists this network also documents a refund practice of its own, which this rule does not count.",
           "provenance": {
             "label": "documentation-derived",
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://solana.com/docs/payments/agentic-payments/x402.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://solana.com/docs/tools/x402-facilitator.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://solana.com/llms-full.txt",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-21"
+              },
+              {
+                "url": "https://solana.com/developers/docs/payments/paywall-api",
+                "retrievedAt": "2026-12-21"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-21",
             "layer": "both",
             "operator": "x402 Foundation (specification); Solana Foundation (documentation)"
           }
@@ -2628,26 +2643,26 @@
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://stellar.org/blog/foundation-news/x402-on-stellar",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.openzeppelin.com/relayer/1.5.x/guides/stellar-channels-guide",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "both",
             "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)"
           }
@@ -2794,34 +2809,34 @@
             "sources": [
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://developers.stellar.org/docs/build/agentic-payments/x402",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-19"
               },
               {
                 "url": "https://raw.githubusercontent.com/OpenZeppelin/relayer-plugin-x402-facilitator/main/README.md",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               },
               {
                 "url": "https://docs.openzeppelin.com/relayer/1.5.x/guides/stellar-channels-guide",
-                "retrievedAt": "2026-10-09"
+                "retrievedAt": "2026-12-20"
               }
             ],
-            "retrievedAt": "2026-10-09",
+            "retrievedAt": "2026-12-20",
             "layer": "both",
             "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)"
           }

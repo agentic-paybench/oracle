@@ -6,8 +6,8 @@
     "tier2_capabilities": "capabilities/index.json",
     "tier1_methodology": "methodology/",
     "schema": {
-      "context": "schema/capability.context.jsonld",
-      "credential": "schema/capability.schema.json"
+      "context": "schema/capability-1.0.context.jsonld",
+      "credential": "https://everydayai.link/schema/contract/1.0/capability"
     },
     "named_rail_results_table": "results/",
     "adr": "adr/",

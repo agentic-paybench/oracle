@@ -13,7 +13,7 @@
       "not at this layer",
       "payer",
       "payer or server, per challenge",
-      "facilitator, or payer (Permit2)",
+      "facilitator, or payer (Permit2, or transaction-proof method)",
       "server or facilitator",
       "facilitator"
     ],
@@ -54,7 +54,7 @@
       "cancellation; refund (out of protocol)",
       "cancellation; refund (out of protocol)",
       "cancellation; refund by the seller",
-      "none defined",
+      "refund by the seller",
       "none defined"
     ],
     "observerPrivacyExposure": [

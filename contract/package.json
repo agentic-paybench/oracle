@@ -1,0 +1,8 @@
+{
+  "name": "oracle-contract-validators",
+  "private": true,
+  "description": "Ajv for contract/validate.mjs, pinned to the version the contract tests with (8.20.0); npm ci installs it in CI.",
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}
