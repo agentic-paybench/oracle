@@ -1,4 +1,4 @@
-# vendored from agentic-paybench/design-system-private@5f715f0 (packages/tokens, packages/family, packages/posture) by packages/family/vendor.mjs; do not edit here, re-vendor
+# vendored from agentic-paybench/design-system-private@6755886 (packages/tokens, packages/family, packages/posture) by packages/family/vendor.mjs; do not edit here, re-vendor
 """family.py: the shared page renderer of the public page family.
 
 One file, Python 3.11 or later, standard library only. It wraps a content file
@@ -288,7 +288,7 @@ def footer_line(surface: str | None = None) -> str:
         '<footer class="foot">A family of three: '
         f'<a href="{e[1]}">{e[2]}</a> (the person), '
         f'<a href="{i[1]}">{i[2]}</a> (the research index), '
-        f'<a href="{o[1]}">{o[2]}</a> (the data). {PARTICULARS}{licence}</footer>'
+        f'<a href="{o[1]}">{o[2]}</a> (the data). <span class="particulars">{PARTICULARS}</span>{licence}</footer>'
     )
 
 
