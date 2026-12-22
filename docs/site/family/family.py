@@ -1,4 +1,4 @@
-# vendored from agentic-paybench/design-system-private@92cac50 (packages/tokens, packages/family, packages/posture) by packages/family/vendor.mjs; do not edit here, re-vendor
+# vendored from agentic-paybench/design-system-private@5f715f0 (packages/tokens, packages/family, packages/posture) by packages/family/vendor.mjs; do not edit here, re-vendor
 """family.py: the shared page renderer of the public page family.
 
 One file, Python 3.11 or later, standard library only. It wraps a content file
@@ -40,6 +40,8 @@ import sys
 from pathlib import Path
 
 ENTITY = "Everyday AI Ltd"
+# The footer's closing sentence: the company's registered name and particulars (Decision 35 B, 2026-12-22).
+PARTICULARS = "Everyday AI Limited, registered in England and Wales, company number 15024600."
 SURFACES = (
     ("everydayai", "https://everydayai.link/", "everydayai.link"),
     ("index", "https://agentic-paybench.dev/", "agentic-paybench.dev"),
@@ -286,7 +288,7 @@ def footer_line(surface: str | None = None) -> str:
         '<footer class="foot">A family of three: '
         f'<a href="{e[1]}">{e[2]}</a> (the person), '
         f'<a href="{i[1]}">{i[2]}</a> (the research index), '
-        f'<a href="{o[1]}">{o[2]}</a> (the data). {ENTITY}.{licence}</footer>'
+        f'<a href="{o[1]}">{o[2]}</a> (the data). {PARTICULARS}{licence}</footer>'
     )
 
 
